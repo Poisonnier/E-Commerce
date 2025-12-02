@@ -1,0 +1,14 @@
+/vendor
+/node_modules
+.env
+.DS_Store
+/public/storage
+/storage/*.key
+/storage/oauth-*.key
+/storage/app/public
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+/storage/logs/*
+database/database.sqlite

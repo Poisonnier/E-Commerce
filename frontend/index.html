@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ShopNow - Mobile E-Commerce</title>
+    
+    <!-- Custom Framework CSS -->
+    <link rel="stylesheet" href="css/custom-framework.css">
+    <link rel="stylesheet" href="css/mobile-styles.css">
+    
+    <!-- jQuery Mobile CSS -->
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- jQuery and jQuery Mobile JS -->
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+    
+    <style>
+        /* Custom overrides for JQM to match Custom Framework */
+        .ui-page { background: #f9f9f9; }
+        .ui-header { background: #fff; border-bottom: 1px solid #eee; color: #333; }
+        .ui-title { margin: 0 10% !important; }
+        .product-card { background: #fff; border-radius: 8px; padding: 10px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .product-image { width: 100%; height: 150px; object-fit: cover; border-radius: 4px; }
+        .price { color: #e91e63; font-weight: bold; }
+        .ui-content { padding: 15px; }
+    </style>
+</head>
+<body>
+
+    <!-- Home Page -->
+    <div data-role="page" id="home">
+        <div data-role="header" data-position="fixed">
+            <h1>ShopNow</h1>
+            <a href="#cart" class="ui-btn ui-btn-right ui-icon-shop ui-btn-icon-notext" data-transition="slide">Cart</a>
+        </div>
+
+        <div role="main" class="ui-content">
+            <div class="hero-section" style="margin-bottom: 20px; text-align: center;">
+                <h2>New Collection</h2>
+                <p>Discover our latest products</p>
+            </div>
+            
+            <h3>Featured Products</h3>
+            <div id="product-list" class="product-grid">
+                <!-- Products will be loaded here -->
+                <p style="text-align:center;">Loading products...</p>
+            </div>
+        </div>
+
+        <div data-role="footer" data-position="fixed">
+            <div data-role="navbar">
+                <ul>
+                    <li><a href="#home" class="ui-btn-active ui-state-persist" data-icon="home">Home</a></li>
+                    <li><a href="#categories" data-icon="grid">Categories</a></li>
+                    <li><a href="#cart" data-icon="shop">Cart</a></li>
+                    <li><a href="#account" data-icon="user">Account</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Page -->
+    <div data-role="page" id="categories">
+        <div data-role="header" data-add-back-btn="true">
+            <h1>Categories</h1>
+        </div>
+        <div role="main" class="ui-content">
+            <ul data-role="listview" data-inset="true">
+                <li><a href="#">Fashion</a></li>
+                <li><a href="#">Electronics</a></li>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Health</a></li>
+            </ul>
+        </div>
+        <div data-role="footer" data-position="fixed">
+            <div data-role="navbar">
+                <ul>
+                    <li><a href="#home" data-icon="home">Home</a></li>
+                    <li><a href="#categories" class="ui-btn-active ui-state-persist" data-icon="grid">Categories</a></li>
+                    <li><a href="#cart" data-icon="shop">Cart</a></li>
+                    <li><a href="#account" data-icon="user">Account</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Page -->
+    <div data-role="page" id="cart">
+        <div data-role="header" data-add-back-btn="true">
+            <h1>My Cart</h1>
+        </div>
+        <div role="main" class="ui-content">
+            <ul data-role="listview" id="cart-list" data-inset="true">
+                <!-- Cart items will be loaded here -->
+                <li>Your cart is empty</li>
+            </ul>
+            <div style="margin-top: 20px;">
+                <h3>Total: <span id="cart-total">$0.00</span></h3>
+                <button id="checkout-btn" class="ui-btn ui-btn-b">Checkout</button>
+            </div>
+        </div>
+        <div data-role="footer" data-position="fixed">
+            <div data-role="navbar">
+                <ul>
+                    <li><a href="#home" data-icon="home">Home</a></li>
+                    <li><a href="#categories" data-icon="grid">Categories</a></li>
+                    <li><a href="#cart" class="ui-btn-active ui-state-persist" data-icon="shop">Cart</a></li>
+                    <li><a href="#account" data-icon="user">Account</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Page -->
+    <div data-role="page" id="account">
+        <div data-role="header" data-add-back-btn="true">
+            <h1>Account</h1>
+        </div>
+        <div role="main" class="ui-content">
+            <form>
+                <label for="username">Username:</label>
+                <input type="text" name="username" id="username" value="">
+                <label for="password">Password:</label>
+                <input type="password" name="password" id="password" value="" autocomplete="off">
+                <button class="ui-btn ui-btn-b">Login</button>
+            </form>
+        </div>
+        <div data-role="footer" data-position="fixed">
+            <div data-role="navbar">
+                <ul>
+                    <li><a href="#home" data-icon="home">Home</a></li>
+                    <li><a href="#categories" data-icon="grid">Categories</a></li>
+                    <li><a href="#cart" data-icon="shop">Cart</a></li>
+                    <li><a href="#account" class="ui-btn-active ui-state-persist" data-icon="user">Account</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
